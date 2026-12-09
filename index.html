@@ -132,6 +132,7 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(
 .work p{color:var(--mute);margin:0}
 .work ul{margin:4px 0 0;padding-left:18px;font-size:15px;color:#cfe0e4}
 .go{font-weight:600;color:var(--amber);text-decoration:none;margin-top:6px}
+@media(min-width:1100px){.work:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row}.work:last-child:nth-child(odd) .shot{flex:1.25}.work:last-child:nth-child(odd) .shot img{height:100%}.work:last-child:nth-child(odd) .bd{flex:1;justify-content:center}}
 .go:hover{text-decoration:underline}
 .note{font-size:14px;color:var(--mute);margin-top:20px}
 /* fauna */
@@ -219,7 +220,7 @@ footer{padding:26px max(5vw,16px);font-size:13px;color:var(--mute);text-align:ce
    <div class="stats" id="stats">
     <div class="stat"><b data-n="5" data-s="+">0</b><span>anos com dados</span></div>
     <div class="stat"><b data-n="7">0</b><span>empresas</span></div>
-    <div class="stat"><b data-n="4">0</b><span>painéis públicos no ar</span></div>
+    <div class="stat"><b data-n="5">0</b><span>painéis públicos no ar</span></div>
     <div class="stat"><b data-n="192">0</b><span>relatórios inventariados</span></div>
    </div>
   </div>
@@ -269,7 +270,7 @@ footer{padding:26px max(5vw,16px);font-size:13px;color:var(--mute);text-align:ce
 <section class="band fauna" id="fauna"><div class="wrap">
  <div class="rv"><div class="eyebrow">Estudo de caso</div>
  <h2>Fauna × GBIF: <span class="grad">nome de espécie que chega errado, sai conferido</span></h2>
- <p class="lead">No painel de fauna apreendida, o nome da espécie é digitado em campo: gênero antigo, erro de digitação, sinônimo. Criei uma etapa de ETL que confere cada nome na API pública do <a href="https://www.gbif.org" target="_blank" rel="noopener">GBIF</a> (sem IA, só fonte oficial) e só aceita a correção quando a confiança é alta. Aqui ela roda em nomes de exemplo, sem nenhum dado do sistema do Estado.</p></div>
+ <p class="lead">No <a href="https://mapas.semil.sp.gov.br/portal/apps/dashboards/e3617bc783fa470a991ad38b04ea62aa" target="_blank" rel="noopener">painel de fauna apreendida</a>, o nome da espécie é digitado em campo: gênero antigo, erro de digitação, sinônimo. Criei uma etapa de ETL que confere cada nome na API pública do <a href="https://www.gbif.org" target="_blank" rel="noopener">GBIF</a> (sem IA, só fonte oficial) e só aceita a correção quando a confiança é alta. Aqui ela roda em nomes de exemplo, sem nenhum dado do sistema do Estado.</p></div>
  <div class="flow rv" aria-label="Ordem de prioridade das correções">
   <div><b>1. Curadoria da equipe</b><small>tabela mantida pelos técnicos</small></div>
   <div><b>2. Catálogo do sistema</b><small>taxonomia já cadastrada</small></div>
@@ -374,6 +375,9 @@ const WK=[
  {img:'conciliacao',t:'Programa Estadual de Conciliação Ambiental',u:'https://mapas.semil.sp.gov.br/portal/apps/dashboards/dd4cbaa92f054c5e9b2c82bc895bed7b',
   d:'Atendimentos, comparecimentos, conciliações e valores de multas da fiscalização ambiental, por ano, regional e município.',
   b:['Carga diária em SQL Server: view tratada vira tabela plana e tabela de métricas, com job agendado.','Mapa por município com cor pela taxa de conciliação e números conferidos com o sistema de origem.'],tg:['ArcGIS Dashboards','SQL Server','SQL Agent','Arcade']},
+ {img:'fauna',t:'Fauna Apreendida no Estado de São Paulo',u:'https://mapas.semil.sp.gov.br/portal/apps/dashboards/e3617bc783fa470a991ad38b04ea62aa',
+  d:'Animais silvestres apreendidos pela fiscalização desde 2017: espécies, grupos, ameaçadas, destinação e mapa por município e regional.',
+  b:['Pipeline em SQL Server com classificação, remoção de duplicados e coordenada real do auto, com job duas vezes ao dia.','Nomes de espécie corrigidos por cascata de confiança (curadoria, catálogo, sinonímia e API do GBIF) e ameaça pelas listas oficiais.'],tg:['ArcGIS Dashboards','SQL Server','Python','API GBIF']},
  {img:'cadgp',t:'Painel de Pesquisas IPA',u:'https://mapas.semil.sp.gov.br/portal/apps/experiencebuilder/experience/?id=716dbd22f0b846f1a64fd6141f145728',
   d:'Pesquisas científicas autorizadas em unidades de conservação e municípios paulistas: onde acontecem, quem realiza, áreas do conhecimento.',
   b:['Migração de um relatório Power BI para ArcGIS, mantendo os mesmos números (conferência registro a registro).','Versões interna e pública, versão própria para celular e atualização duas vezes ao dia.'],tg:['Experience Builder','Query Layer','SQL Server','Responsivo']},
