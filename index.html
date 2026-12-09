@@ -3,327 +3,489 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jonathan Caetano · BI e ArcGIS</title>
-<meta name="claude:search" content="Portfólio de um analista de dados com painéis públicos de BI e mapas em ArcGIS feitos para o governo de São Paulo, uma demonstração de correção de nomes de espécies pela API do GBIF com mapa de registros por município, e demonstrações com dados simulados. Visual de carta topográfica: terra clara, mar azul, linhas marrons.">
-<meta name="description" content="Jonathan da Rocha Caetano: analista de dados, BI e ArcGIS. Painéis públicos, ETL em SQL Server e Python, integração com APIs.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2313242e%27/%3E%3Cpath d=%27M6 22c4-8 8-12 10-6s6 2 10-8%27 stroke=%27%23e09a5e%27 stroke-width=%273%27 fill=%27none%27/%3E%3C/svg%3E">
+<title>Jonathan Caetano · Dados, BI e ArcGIS</title>
+<meta name="claude:search" content="Portfólio pessoal de um analista de dados e desenvolvedor ArcGIS: apresentação com foto, números da carreira, linha do tempo das experiências, grade de tecnologias com logos, painéis públicos de BI e mapas feitos para o governo de São Paulo, demonstração de correção de nomes de espécies pela API do GBIF com mapa por município e contato. Visual noturno com curvas de nível brilhantes em âmbar e verde-água.">
+<meta name="description" content="Jonathan da Rocha Caetano: analista de dados, BI e ArcGIS. Painéis públicos, ETL em SQL Server e Python, automação do ArcGIS pela API REST.">
+<meta property="og:title" content="Jonathan Caetano · Dados, BI e ArcGIS">
+<meta property="og:description" content="Painéis, mapas e cargas de dados. Trabalhos publicados, experiência e tecnologias.">
+<meta property="og:image" content="https://jonathanrochac.github.io/img/foto.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%2306131b%27/%3E%3Cpath d=%27M5 22c4-9 8-13 11-6s6 2 11-9%27 stroke=%27%23ffb15c%27 stroke-width=%273%27 fill=%27none%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
 <style>
-/* VOICE: técnico e direto, como a legenda de uma carta topográfica
-   IDEA: o portfólio é uma folha de mapa: cada trabalho é um ponto no território paulista
-   PICTURE: mosaico dos painéis publicados; na seção de fauna, o mapa de SP desenhado com dados do GBIF
-   COLOUR and TYPE: terra #fbfbf2, mar #bfe3ee, curva de nível #a8551b, tinta #13242e, rota #d6127e; Overpass
-   LAYOUT: faixa de título, folhas de trabalho em grade, legenda lateral no mapa */
-:root{color-scheme:light dark;
- --bg:light-dark(#fbfbf2,#0d1c24);--panel:light-dark(#ffffff,#132833);--sea:light-dark(#bfe3ee,#173847);
- --ink:light-dark(#13242e,#e6eef0);--mute:light-dark(#4d5f68,#9fb3bb);--line:light-dark(#dcd8c6,#25424f);
- --brown:light-dark(#a8551b,#e09a5e);--mag:light-dark(#d6127e,#ff5fae);--land:light-dark(#f1efe2,#1a313c);
- --c1:light-dark(#f6e7d6,#3a2a1f);--c2:light-dark(#e9c39b,#6b4426);--c3:light-dark(#d1925c,#9c6230);--c4:light-dark(#a8551b,#cf8a4a);--c5:light-dark(#6e340c,#f2bf86)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: confiante e técnico, de quem entrega painel que vai para o público
+   IDEA: uma carta topográfica à noite: curvas de nível acesas, pontos de dado no mapa
+   PICTURE: retrato num anel de luz sobre curvas de nível animadas; mapa de SP com dados do GBIF
+   COLOUR and TYPE: noite #06131b, âmbar #ffb15c, verde-água #3ee6c8, magenta #ff4f9a; Sora + Inter
+   LAYOUT: herói com retrato, faixa de números, linha do tempo central, grade de tecnologias, trabalhos, fauna, contato */
+:root{color-scheme:dark;--bg:#06131b;--bg2:#0a1e29;--panel:rgba(14,38,51,.72);--panel2:#0f2a38;--line:rgba(120,190,200,.16);
+ --ink:#eef3f5;--mute:#9aaeb7;--amber:#f2a65a;--aqua:#f2a65a;--mag:#f2a65a;--glow:0 0 0 1px rgba(242,166,90,.3),0 10px 36px rgba(242,166,90,.10)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
-h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
-h1{font-size:clamp(34px,5vw,52px);font-weight:800}
-h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
-h3{font-size:19px;font-weight:800}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px);font-weight:800}
+h3{font-size:19px;font-weight:700}
 p{margin:.5em 0;max-width:68ch}
-.mute{color:var(--mute)}
-.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);flex-wrap:wrap}
-.top b{font-weight:800}
-.top nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
-.top nav a{text-decoration:none;padding:8px 12px;border-radius:6px;font-size:15px}
-.top nav a:hover,.top nav a:focus-visible{background:var(--sea)}
-.hero{background:var(--sea);border-bottom:2px solid var(--brown);position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero svg.iso{position:absolute;inset:0;width:100%;height:100%;opacity:.35;pointer-events:none}
-.hero .txt,.hero .mos{position:relative}
-.role{font-size:20px;font-weight:600;color:var(--brown);margin:.4em 0 .2em}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;text-decoration:none;font-weight:600;border:2px solid var(--ink)}
-.btn.p{background:var(--ink);color:var(--bg)}
-.btn:focus-visible,a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
-.mos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.mos img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top left;border-radius:6px;border:1px solid var(--line);box-shadow:0 10px 24px rgba(10,30,40,.18);background:var(--panel)}
-.mos img:nth-child(2){transform:translateY(18px)}.mos img:nth-child(4){transform:translateY(18px)}
-.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:15px}
-.facts span b{font-weight:800}
-.sec-h{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:22px}
-.sheet{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
-.sheet>a.shot{display:block;border-bottom:1px solid var(--line)}
-.sheet img{display:block;width:100%;height:auto;aspect-ratio:16/9.5;object-fit:cover;object-position:top}
-.sheet .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
-.sheet ul{margin:2px 0 0;padding-left:18px}.sheet li{margin:2px 0}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
-.tags span{font-size:13px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
-.go{font-weight:600;color:var(--brown)}
-.note{font-size:14px;color:var(--mute);margin-top:18px}
-.fauna{background:var(--land);border-block:2px solid var(--brown)}
-.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:22px 0 8px;counter-reset:s}
-.flow div{position:relative;padding:14px 16px 14px 14px;background:var(--panel);border:1px solid var(--line);margin-right:14px}
-.flow div:not(:last-child)::after{content:"";position:absolute;right:-15px;top:50%;width:14px;height:2px;background:var(--brown)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,7vw,110px) max(5vw,16px);position:relative}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--aqua);font-weight:600;font-size:15px;margin-bottom:12px}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--amber)}
+.lead{color:var(--mute);font-size:18px}
+.grad{color:var(--amber)}
+/* topo */
+.top{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.top.on{background:rgba(6,19,27,.82);backdrop-filter:blur(12px);border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font-family:Sora;font-weight:800;text-decoration:none;font-size:18px}
+.logo span{color:var(--amber)}
+.top nav{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+.top nav a{text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px;color:var(--mute)}
+.top nav a:hover,.top nav a.act{color:var(--ink);background:rgba(242,166,90,.1)}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+/* herói */
+.hero{min-height:min(100vh,920px);display:flex;align-items:center;padding-top:110px;overflow:hidden;background:radial-gradient(1200px 700px at 78% 30%,rgba(242,166,90,.13),transparent 60%),radial-gradient(900px 600px at 10% 90%,rgba(242,166,90,.10),transparent 60%),var(--bg)}
+.topo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.topo path{fill:none;stroke-width:1.2}
+.topo g{transform-origin:center;animation:drift 60s ease-in-out infinite alternate}
+@keyframes drift{to{transform:rotate(6deg) scale(1.06)}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(30px,5vw,70px);align-items:center;width:100%}
+.hi{font-size:20px;color:var(--mute);margin:0 0 6px}
+.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:800;letter-spacing:-.01em}
+.role{font-family:Sora;font-size:clamp(19px,2.2vw,24px);font-weight:600;margin:14px 0 6px;color:var(--ink)}
+.role b{color:var(--amber);font-weight:600}
+.avail{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border-radius:999px;background:rgba(242,166,90,.1);border:1px solid rgba(242,166,90,.35);font-size:14px;font-weight:500;margin-bottom:20px}
+.avail i{width:9px;height:9px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 0 rgba(242,166,90,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(242,166,90,0)}100%{box-shadow:0 0 0 0 rgba(242,166,90,0)}}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;text-decoration:none;font-weight:600;border:1px solid var(--line);background:var(--panel);transition:transform .2s,box-shadow .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--aqua);box-shadow:var(--glow)}
+.btn.p{background:var(--amber);color:#1a1206;border:0}
+.btn svg{width:18px;height:18px}
+.portrait{position:relative;justify-self:center;width:min(380px,78vw);aspect-ratio:1}
+.portrait .ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--amber) 0 70%,rgba(242,166,90,.15) 70% 100%);animation:spin 14s linear infinite}
+.portrait .ring::after{content:"";position:absolute;inset:-18px;border-radius:50%;background:inherit;filter:blur(30px);opacity:.18}
+@keyframes spin{to{transform:rotate(1turn)}}
+.portrait img{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);border-radius:50%;object-fit:cover;border:6px solid var(--bg);z-index:1}
+.chip{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:14px;background:rgba(10,30,41,.9);border:1px solid var(--line);backdrop-filter:blur(8px);font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.chip i{font-size:20px}
+.chip.c1{left:-8%;top:16%}.chip.c2{right:-10%;top:44%}.chip.c3{left:2%;bottom:6%}
+.chip .dot{width:10px;height:10px;border-radius:3px;background:var(--amber)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.stat{padding:16px 18px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.stat b{display:block;font-family:Sora;font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1.05}
+.stat b{color:var(--ink)}.stat:first-child b{color:var(--amber)}
+.stat span{color:var(--mute);font-size:14px}
+/* sobre */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(30px,5vw,70px);align-items:start}
+.pillars{display:grid;gap:14px}
+.pillar{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:20px;border-radius:18px;background:var(--panel);border:1px solid var(--line);transition:border-color .25s,transform .25s}
+.pillar:hover{border-color:rgba(242,166,90,.5);transform:translateX(4px)}
+.pillar .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,rgba(242,166,90,.22),rgba(242,166,90,.18))}
+.pillar .ic svg{width:26px;height:26px;stroke:var(--ink)}
+.pillar p{margin:4px 0 0;color:var(--mute);font-size:15px}
+/* linha do tempo */
+.tl{position:relative;margin-top:46px}
+.tl::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);background:linear-gradient(var(--amber),rgba(242,166,90,.15))}
+.ev{position:relative;width:50%;padding:0 46px 34px 0}
+.ev:nth-child(even){margin-left:50%;padding:0 0 34px 46px}
+.ev::before{content:"";position:absolute;top:22px;right:-9px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--aqua);box-shadow:0 0 16px rgba(242,166,90,.7)}
+.ev:nth-child(even)::before{left:-9px;right:auto;border-color:var(--amber);box-shadow:0 0 16px rgba(242,166,90,.7)}
+.ev.now::before{background:var(--aqua)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 22px;transition:border-color .25s,box-shadow .25s,transform .25s}
+.card:hover{border-color:rgba(242,166,90,.45);box-shadow:var(--glow);transform:translateY(-3px)}
+.when{display:inline-block;font:500 13px "JetBrains Mono",monospace;padding:3px 10px;border-radius:999px;background:rgba(242,166,90,.12);color:var(--amber);margin-bottom:10px}
+.ev.now .when{background:rgba(242,166,90,.14);color:var(--aqua)}
+.co{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.co .mono{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 15px Sora;color:var(--amber);background:var(--panel2);border:1px solid var(--line)}
+.co small{display:block;color:var(--mute);font-size:14px}
+.card ul{margin:8px 0 0;padding-left:18px;color:#cfe0e4;font-size:15px}.card li{margin:4px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{font-size:12.5px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:#c9d6db}
+.edu .card{border-style:dashed}
+/* tecnologias */
+.techs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;margin-top:40px}
+.tg{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}
+.tg h3{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.tg h3::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--amber)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:96px;padding:12px 6px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);text-align:center;font-size:13px;font-weight:500;line-height:1.2;transition:transform .2s,border-color .2s,box-shadow .2s}
+.tile:hover{transform:translateY(-4px) scale(1.03);border-color:var(--amber);box-shadow:0 8px 26px rgba(0,0,0,.35)}
+.tile i{font-size:34px;color:var(--ink)}
+.tile .mg{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font:800 12px Sora;color:var(--ink);border:1.5px solid var(--ink)}
+.tile .day{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--aqua);box-shadow:0 0 8px var(--aqua)}
+.legend-day{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px;margin-top:14px}
+.legend-day i{width:8px;height:8px;border-radius:50%;background:var(--aqua);box-shadow:0 0 8px var(--aqua)}
+/* trabalhos */
+.works{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:22px;margin-top:40px}
+.work{background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s,box-shadow .25s,transform .25s}
+.work:hover{border-color:rgba(242,166,90,.5);box-shadow:0 0 0 1px rgba(242,166,90,.25),0 18px 50px rgba(242,166,90,.12);transform:translateY(-4px)}
+.work .shot{display:block;overflow:hidden;position:relative}
+.work .shot img{display:block;width:100%;height:auto;aspect-ratio:16/9.4;object-fit:cover;object-position:top;transition:transform .6s}
+.work:hover .shot img{transform:scale(1.04)}
+.work .shot::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,rgba(6,19,27,.85))}
+.work .live{position:absolute;left:14px;bottom:12px;z-index:1;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(6,19,27,.75);border:1px solid var(--line)}
+.work .live i{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.work .bd{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.work p{color:var(--mute);margin:0}
+.work ul{margin:4px 0 0;padding-left:18px;font-size:15px;color:#cfe0e4}
+.go{font-weight:600;color:var(--amber);text-decoration:none;margin-top:6px}
+.go:hover{text-decoration:underline}
+.note{font-size:14px;color:var(--mute);margin-top:20px}
+/* fauna */
+.fauna{background:linear-gradient(180deg,var(--bg),var(--bg2) 20%,var(--bg2) 80%,var(--bg))}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:28px 0 10px}
+.flow div{position:relative;padding:16px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.flow div:not(:last-child)::after{content:"";position:absolute;right:-14px;top:50%;width:14px;height:2px;background:var(--amber)}
 .flow b{display:block;font-size:15px}.flow small{color:var(--mute);font-size:13px;line-height:1.35;display:block;margin-top:3px}
-.flow .hot{border:2px solid var(--mag)}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
-.kpi{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
-.kpi b{display:block;font-size:clamp(26px,3vw,34px);font-weight:800;line-height:1.1}
+.flow .hot{border-color:var(--mag);box-shadow:0 0 0 1px var(--mag),0 0 30px rgba(242,166,90,.25)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0}
+.kpi{padding:14px 18px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.kpi b{display:block;font-family:Sora;font-size:clamp(26px,3vw,36px);font-weight:800;line-height:1.1}
 .kpi span{font-size:14px;color:var(--mute)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
-.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.sp{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
-.card .ph{position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--sea);display:grid;place-items:center;color:var(--mute);font-size:14px;text-align:center;padding:0}
-.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.card .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;font-size:14px;flex:1}
-.in{font-family:"Overpass Mono",monospace;font-size:13px;color:var(--mute)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+.chips button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--amber);color:#1a1206;border-color:transparent;font-weight:600}
+.sp{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
+.sc{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.sc:hover{transform:translateY(-3px);border-color:rgba(242,166,90,.4)}
+.sc .ph{position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--panel2);display:grid;place-items:center;color:var(--mute);font-size:14px;text-align:center}
+.sc .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sc .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;font-size:14px;flex:1}
+.in{font:12.5px "JetBrains Mono",monospace;color:var(--mute)}
 .in s{text-decoration-color:var(--mag)}
 .out{font-style:italic;font-weight:600;font-size:16px}
-.pt{font-weight:800;font-size:17px}
-.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:2px 8px;border-radius:5px;border:1px solid currentColor;width:max-content;margin-top:auto}
-.st.ok{color:var(--mute)}.st.fix{color:var(--mag)}.st.rev{color:var(--brown);border-style:dashed}
-.mapbox{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;margin-top:34px;align-items:start}
-.fig{position:relative;min-height:380px;background:var(--sea);border:1px solid var(--line);border-radius:10px}
+.pt{font-family:Sora;font-weight:700;font-size:17px}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 9px;border-radius:7px;border:1px solid currentColor;width:max-content;max-width:100%;margin-top:auto}
+.st.ok{color:var(--mute)}.st.fix{color:var(--amber)}.st.rev{color:var(--ink);border-style:dashed}
+.mapbox{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;margin-top:36px;align-items:start}
+.fig{position:relative;min-height:400px;border-radius:20px;background:radial-gradient(600px 400px at 60% 40%,rgba(242,166,90,.08),transparent),var(--panel2);border:1px solid var(--line)}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.legend{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
-.legend label{font-weight:600;display:block;margin-bottom:6px}
-select{width:100%;min-height:44px;font:inherit;font-size:16px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.ramp{display:flex;gap:2px;margin:14px 0 4px}.ramp i{flex:1;height:12px}.ramp i:first-child{border-radius:3px 0 0 3px}.ramp i:last-child{border-radius:0 3px 3px 0}
+.legend{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}
+.legend label{font-weight:600;display:block;margin-bottom:8px}
+select{width:100%;min-height:46px;font:inherit;font-size:16px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink)}
+.ramp{display:flex;gap:2px;margin:16px 0 4px}.ramp i{flex:1;height:12px}.ramp i:first-child{border-radius:4px 0 0 4px}.ramp i:last-child{border-radius:0 4px 4px 0}
 .rl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
-.big{font-size:clamp(28px,3vw,36px);font-weight:800;line-height:1.1;margin-top:14px}
-.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:6px;font-size:14px;white-space:nowrap;display:none;z-index:2}
-pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;font:13px/1.5 "Overpass Mono",monospace;overflow-x:auto;margin:0}
-.code{position:relative;margin-top:22px}
-.code button{position:absolute;top:8px;right:8px;min-height:36px;padding:0 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.big{font-family:Sora;font-size:clamp(28px,3vw,38px);font-weight:800;line-height:1.1;margin-top:16px;color:var(--amber)}
+.tip{position:absolute;pointer-events:none;background:#eaf6f7;color:#06131b;padding:6px 10px;border-radius:8px;font-size:14px;font-weight:500;white-space:nowrap;display:none;z-index:2}
+.code{position:relative;margin-top:24px}
+pre{background:#041016;border:1px solid var(--line);border-radius:14px;padding:18px;font:13px/1.6 "JetBrains Mono",monospace;overflow-x:auto;margin:0;color:#cfe8ea}
+pre .k{color:var(--amber)}pre .s{color:#e3cfb0}pre .c{color:#6f8f99}
+.code button{position:absolute;top:10px;right:10px;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
 details{margin-top:18px;font-size:14px;color:var(--mute)}summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
-.demos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
-.demos a{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
-.demos a:hover{border-color:var(--brown)}
-.contact{background:var(--ink);color:var(--bg)}
-.contact .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
-.contact .btn{border-color:var(--bg)}.contact .btn.p{background:var(--bg);color:var(--ink)}
-.contact p{color:color-mix(in srgb,var(--bg) 75%,transparent)}
-footer{padding:18px max(5vw,16px);font-size:13px;color:var(--mute)}
-@media(max-width:900px){.hero .wrap,.mapbox{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.flow div{margin:0 0 12px}.flow div:not(:last-child)::after{right:auto;left:22px;top:auto;bottom:-13px;width:2px;height:12px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.top nav{margin-left:0}.mos img:nth-child(2),.mos img:nth-child(4){transform:none}.fig{min-height:300px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* demos e contato */
+.demos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:32px}
+.demos a{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;transition:border-color .2s,transform .2s}
+.demos a:hover{border-color:var(--amber);transform:translateY(-3px)}
+.demos p{color:var(--mute);font-size:15px}
+.cta{position:relative;border-radius:28px;padding:clamp(30px,5vw,60px);background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(rgba(242,166,90,.45),rgba(242,166,90,.12)) border-box;border:1px solid transparent;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;align-items:center}
+.cta::before{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-200px;background:radial-gradient(circle,rgba(242,166,90,.18),transparent 65%)}
+.cta h2{position:relative}
+.links{display:grid;gap:10px;position:relative}
+.links a{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;background:var(--panel);border:1px solid var(--line);text-decoration:none;transition:border-color .2s,transform .2s}
+.links a:hover{border-color:var(--aqua);transform:translateX(4px)}
+.links svg{width:22px;height:22px;flex:none}
+.links small{display:block;color:var(--mute);font-size:13px}
+footer{padding:26px max(5vw,16px);font-size:13px;color:var(--mute);text-align:center}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rv.in-view{opacity:1;transform:none}
+@media(max-width:900px){.hero .wrap,.about,.mapbox,.cta{grid-template-columns:1fr}.portrait{order:-1;width:min(300px,70vw)}
+ .stats,.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:1fr}.flow div:not(:last-child)::after{right:auto;left:24px;top:auto;bottom:-14px;width:2px;height:14px}
+ .tl::before{left:9px}.ev,.ev:nth-child(even){width:100%;margin-left:0;padding:0 0 26px 40px}.ev::before,.ev:nth-child(even)::before{left:0;right:auto}}
+@media(max-width:600px){.top nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}.top nav a{flex:none}.chip{font-size:12.5px;padding:7px 10px}.chip.c1{left:-4%}.chip.c2{right:-4%}.fig{min-height:300px}.hero{padding-top:140px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.topo g,.portrait .ring,.avail i{animation:none}.rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><b>Jonathan da Rocha Caetano</b>
-<nav aria-label="Seções"><a href="#trabalhos">Trabalhos publicados</a><a href="#fauna">Fauna × GBIF</a><a href="#demos">Demonstrações</a><a href="#contato">Contato</a></nav></div></header>
+<header class="top" id="top"><div class="wrap"><a class="logo" href="#inicio">Jonathan<span>.</span>Caetano</a>
+<nav aria-label="Seções"><a href="#sobre">Sobre</a><a href="#experiencia">Experiência</a><a href="#tecnologias">Tecnologias</a><a href="#trabalhos">Trabalhos</a><a href="#fauna">Fauna × GBIF</a><a href="#contato">Contato</a></nav></div></header>
 
 <section class="hero band" id="inicio">
-<svg class="iso" id="iso" aria-hidden="true"></svg>
-<div class="wrap">
- <div class="txt">
-  <h1>Painéis e mapas com número que bate com a fonte</h1>
-  <div class="role">Analista de dados · BI e ArcGIS · ETL</div>
-  <p>Trabalho com ETL e BI desde 2021. Monto a carga (SQL Server, Oracle, Pentaho, Python), modelo os dados e publico painéis em ArcGIS e Power BI usados por gestores e pelo público. Hoje atendo a Secretaria de Meio Ambiente, Infraestrutura e Logística do Estado de São Paulo (SEMIL).</p>
-  <div class="facts"><span><b>4</b> painéis públicos abaixo</span><span><b>ArcGIS Enterprise</b> · Dashboards · Experience Builder</span><span><b>SQL Server</b> · Python · Node.js · APIs REST</span></div>
-  <div class="btns"><a class="btn p" href="#trabalhos">Ver trabalhos</a><a class="btn" href="#contato">Contato</a></div>
+ <svg class="topo" id="topo" aria-hidden="true"></svg>
+ <div class="wrap">
+  <div>
+   <div class="avail"><i></i>Disponível para projetos e novas oportunidades</div>
+   <p class="hi">Olá, eu sou</p>
+   <h1>Jonathan da Rocha <span class="grad">Caetano</span></h1>
+   <div class="role">Analista de Dados · <b>BI</b> · <b>ArcGIS</b> · ETL</div>
+   <p class="lead">Transformo dado espalhado em painel e mapa que gestor usa e cidadão entende. Monto a carga, modelo os dados, publico, e faço questão de que o número bata com a fonte.</p>
+   <div class="btns">
+    <a class="btn p" href="#trabalhos">Ver trabalhos</a>
+    <a class="btn" href="Jonathan_Caetano_Curriculo.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Currículo (PDF)</a>
+    <a class="btn" href="#contato">Contato</a>
+   </div>
+   <div class="stats" id="stats">
+    <div class="stat"><b data-n="5" data-s="+">0</b><span>anos com dados</span></div>
+    <div class="stat"><b data-n="7">0</b><span>empresas</span></div>
+    <div class="stat"><b data-n="4">0</b><span>painéis públicos no ar</span></div>
+    <div class="stat"><b data-n="192">0</b><span>relatórios inventariados</span></div>
+   </div>
+  </div>
+  <div class="portrait">
+   <div class="ring"></div>
+   <img src="img/foto.jpg" alt="Foto de Jonathan da Rocha Caetano" width="360" height="360">
+   <div class="chip c1"><i class="devicon-microsoftsqlserver-plain"></i>SQL Server</div>
+   <div class="chip c2"><span class="dot"></span>ArcGIS Enterprise</div>
+   <div class="chip c3"><i class="devicon-python-plain"></i>Python · Node.js</div>
+  </div>
  </div>
- <div class="mos" aria-label="Telas dos painéis publicados">
-  <img src="img/conciliacao.jpg" alt="Painel do Programa Estadual de Conciliação Ambiental" width="1440" height="900">
-  <img src="img/cadgp.jpg" alt="Painel de Pesquisas do IPA" width="1440" height="900">
-  <img src="img/urae.jpg" alt="Mapa de integração à URAE 2" width="1440" height="900">
-  <img src="img/vitrine.jpg" alt="Vitrine Painéis SEMIL" width="1440" height="900">
- </div>
-</div>
 </section>
 
-<section class="band" id="trabalhos"><div class="wrap">
- <div class="sec-h"><div><h2>Trabalhos publicados</h2><p class="mute">Painéis abertos ao público no portal da SEMIL-SP. Desenvolvidos por mim, da carga no banco à tela.</p></div></div>
- <div class="grid">
-  <article class="sheet">
-   <a class="shot" href="https://mapas.semil.sp.gov.br/portal/apps/dashboards/dd4cbaa92f054c5e9b2c82bc895bed7b" target="_blank" rel="noopener"><img src="img/conciliacao.jpg" alt="Tela do painel de Conciliação Ambiental" loading="lazy" width="1440" height="900"></a>
-   <div class="bd"><h3>Programa Estadual de Conciliação Ambiental</h3>
-    <p>Atendimentos, comparecimentos, conciliações e valores de multas da fiscalização ambiental, por ano, regional e município.</p>
-    <ul><li>Carga diária em SQL Server: view tratada vira tabela plana e tabela de métricas, com job agendado.</li><li>Mapa por município com cor pela taxa de conciliação e números conferidos com o sistema de origem.</li></ul>
-    <div class="tags"><span>ArcGIS Dashboards</span><span>SQL Server</span><span>SQL Agent</span><span>Arcade</span></div>
-    <a class="go" href="https://mapas.semil.sp.gov.br/portal/apps/dashboards/dd4cbaa92f054c5e9b2c82bc895bed7b" target="_blank" rel="noopener">Abrir o painel →</a></div>
-  </article>
-  <article class="sheet">
-   <a class="shot" href="https://mapas.semil.sp.gov.br/portal/apps/experiencebuilder/experience/?id=716dbd22f0b846f1a64fd6141f145728" target="_blank" rel="noopener"><img src="img/cadgp.jpg" alt="Tela do Painel de Pesquisas IPA" loading="lazy" width="1440" height="900"></a>
-   <div class="bd"><h3>Painel de Pesquisas IPA</h3>
-    <p>Pesquisas científicas autorizadas em unidades de conservação e municípios paulistas: onde acontecem, quem realiza, áreas do conhecimento.</p>
-    <ul><li>Migração de um relatório Power BI para ArcGIS, mantendo os mesmos números (conferência registro a registro).</li><li>Versão interna e versão pública separadas, com versão própria para celular e atualização duas vezes ao dia.</li></ul>
-    <div class="tags"><span>Experience Builder</span><span>Query Layer</span><span>SQL Server</span><span>Responsivo</span></div>
-    <a class="go" href="https://mapas.semil.sp.gov.br/portal/apps/experiencebuilder/experience/?id=716dbd22f0b846f1a64fd6141f145728" target="_blank" rel="noopener">Abrir o painel →</a></div>
-  </article>
-  <article class="sheet">
-   <a class="shot" href="https://mapas.semil.sp.gov.br/portal/apps/instant/interactivelegend/index.html?appid=e5fdd2785a5c4837997cd2399d5723bf" target="_blank" rel="noopener"><img src="img/urae.jpg" alt="Mapa de integração à URAE 2" loading="lazy" width="1440" height="900"></a>
-   <div class="bd"><h3>Integração à URAE 2 (saneamento)</h3>
-    <p>Mapa dos municípios que assinaram o termo de integração à unidade regional de saneamento, com busca por município.</p>
-    <ul><li>Base municipal do IBGE cruzada com a planilha do programa, normalizada e carregada no banco.</li><li>Aplicativo leve, pensado para ser embutido no site da Secretaria.</li></ul>
-    <div class="tags"><span>ArcGIS Instant Apps</span><span>Web Map</span><span>Python</span><span>IBGE</span></div>
-    <a class="go" href="https://mapas.semil.sp.gov.br/portal/apps/instant/interactivelegend/index.html?appid=e5fdd2785a5c4837997cd2399d5723bf" target="_blank" rel="noopener">Abrir o mapa →</a></div>
-  </article>
-  <article class="sheet">
-   <a class="shot" href="https://semil.sp.gov.br/paineis" target="_blank" rel="noopener"><img src="img/vitrine.jpg" alt="Vitrine Painéis SEMIL" loading="lazy" width="1440" height="900"></a>
-   <div class="bd"><h3>Painéis SEMIL: a vitrine</h3>
-    <p>Porta de entrada pública dos painéis da Secretaria, organizada por tema (fiscalização, pesquisa, saneamento, energia, mineração).</p>
-    <ul><li>Catálogo gerado por código a partir de um inventário em SQL Server, publicado pela API REST do portal.</li><li>Inventário de 192 relatórios Power BI em 148 áreas de trabalho, levantado pela API de administração.</li></ul>
-    <div class="tags"><span>ArcGIS Sites</span><span>Node.js</span><span>API REST</span><span>Power BI Admin API</span></div>
-    <a class="go" href="https://semil.sp.gov.br/paineis" target="_blank" rel="noopener">Abrir a vitrine →</a></div>
-  </article>
+<section class="band" id="sobre"><div class="wrap about">
+ <div class="rv">
+  <div class="eyebrow">Sobre mim</div>
+  <h2>Do banco de dados à tela, <span class="grad">sem perder o número no caminho</span></h2>
+  <p class="lead">Sou formado em Análise e Desenvolvimento de Sistemas e trabalho com dados desde 2020. Passei por banco de investimentos, software de ERP e hoje atendo o governo do Estado de São Paulo.</p>
+  <p class="lead">Na Secretaria de Meio Ambiente, Infraestrutura e Logística (SEMIL) desenvolvo painéis e mapas públicos na plataforma ArcGIS, cargas automáticas em SQL Server e automação do portal pela API REST. Gosto de problema de dado bagunçado e de explicar com clareza o que cada indicador mede.</p>
  </div>
+ <div class="pillars rv">
+  <div class="pillar"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div><div><h3>ETL e modelagem</h3><p>Cargas agendadas, views tratadas, tabelas planas para mapa e métricas. SQL Server, Oracle, Pentaho e Python.</p></div></div>
+  <div class="pillar"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></div><div><h3>Mapas e painéis</h3><p>ArcGIS Dashboards, Experience Builder, Instant Apps e Power BI, com versão para celular.</p></div></div>
+  <div class="pillar"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div><div><h3>Automação</h3><p>Node.js e Python sobre APIs REST: painéis gerados por código, inventários e conferências automáticas.</p></div></div>
+  <div class="pillar"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div><div><h3>Qualidade do dado</h3><p>Conferência linha a linha com o sistema de origem, regras documentadas e trilha de auditoria.</p></div></div>
+ </div>
+</div></section>
+
+<section class="band" id="experiencia" style="background:linear-gradient(180deg,var(--bg),var(--bg2) 30%,var(--bg2) 70%,var(--bg))"><div class="wrap">
+ <div class="rv" style="text-align:center"><div class="eyebrow">Experiência</div><h2>Linha do tempo</h2></div>
+ <div class="tl" id="tl"></div>
+</div></section>
+
+<section class="band" id="tecnologias"><div class="wrap">
+ <div class="rv"><div class="eyebrow">Tecnologias</div><h2>O que eu uso para entregar</h2>
+ <div class="legend-day"><i></i>uso no dia a dia</div></div>
+ <div class="techs" id="techs"></div>
+</div></section>
+
+<section class="band" id="trabalhos" style="background:linear-gradient(180deg,var(--bg),var(--bg2))"><div class="wrap">
+ <div class="rv"><div class="eyebrow">Trabalhos publicados</div><h2>Painéis no ar, abertos ao público</h2>
+ <p class="lead">Feitos por mim para a SEMIL-SP, da carga no banco à tela. Clique para abrir o painel de verdade.</p></div>
+ <div class="works" id="works"></div>
  <p class="note">Telas capturadas sem login, como qualquer cidadão vê. Nomes de pessoas foram borrados. Trabalho feito como analista da Cast group a serviço da SEMIL-SP.</p>
 </div></section>
 
 <section class="band fauna" id="fauna"><div class="wrap">
- <h2>Fauna × GBIF: nome de espécie que chega errado, sai conferido</h2>
- <p>No painel de fauna apreendida, o nome da espécie é digitado em campo: gênero antigo, erro de digitação, sinônimo. Criei uma etapa de ETL que confere cada nome na API pública do <a href="https://www.gbif.org" target="_blank" rel="noopener">GBIF</a> (sem IA, só fonte oficial) e só aceita a correção quando a confiança é alta. Aqui ela roda em nomes de exemplo, sem nenhum dado do sistema do Estado.</p>
- <div class="flow" aria-label="Ordem de prioridade das correções">
+ <div class="rv"><div class="eyebrow">Estudo de caso</div>
+ <h2>Fauna × GBIF: <span class="grad">nome de espécie que chega errado, sai conferido</span></h2>
+ <p class="lead">No painel de fauna apreendida, o nome da espécie é digitado em campo: gênero antigo, erro de digitação, sinônimo. Criei uma etapa de ETL que confere cada nome na API pública do <a href="https://www.gbif.org" target="_blank" rel="noopener">GBIF</a> (sem IA, só fonte oficial) e só aceita a correção quando a confiança é alta. Aqui ela roda em nomes de exemplo, sem nenhum dado do sistema do Estado.</p></div>
+ <div class="flow rv" aria-label="Ordem de prioridade das correções">
   <div><b>1. Curadoria da equipe</b><small>tabela mantida pelos técnicos</small></div>
   <div><b>2. Catálogo do sistema</b><small>taxonomia já cadastrada</small></div>
   <div><b>3. Sinonímia automática</b><small>nomes anteriores do catálogo</small></div>
   <div class="hot"><b>4. API do GBIF</b><small>só EXACT ou FUZZY com confiança ≥ 90</small></div>
   <div><b>5. Nome original</b><small>marcado para revisão</small></div>
  </div>
- <p class="mute" style="font-size:15px">Cada etapa só preenche o que a anterior deixou vazio. O GBIF nunca sobrescreve a curadoria humana, e a origem de cada correção fica gravada para auditoria. A rotina é incremental: consulta só espécies novas.</p>
+ <p style="color:var(--mute);font-size:15px">Cada etapa só preenche o que a anterior deixou vazio. O GBIF nunca sobrescreve a curadoria humana, e a origem de cada correção fica gravada para auditoria. A rotina é incremental: consulta só espécies novas.</p>
  <div class="kpis" id="kpis"></div>
  <div class="chips" role="group" aria-label="Filtrar nomes">
   <button type="button" data-f="all" aria-pressed="true">Todos</button><button type="button" data-f="fix" aria-pressed="false">Corrigidos</button><button type="button" data-f="rev" aria-pressed="false">Para revisão</button><button type="button" data-f="ok" aria-pressed="false">Confirmados</button>
  </div>
  <div class="sp" id="sp"></div>
-
  <div class="mapbox">
   <div class="fig" id="fig"><svg id="map" role="img" aria-label="Mapa dos municípios de São Paulo com registros da espécie no GBIF"></svg><div class="tip" id="tip"></div></div>
   <div class="legend">
    <label for="esp">Onde cada espécie é registrada em SP</label>
    <select id="esp"></select>
-   <div class="big" id="tot"></div><div class="mute" id="tot2"></div>
+   <div class="big" id="tot"></div><div style="color:var(--mute)" id="tot2"></div>
    <div class="ramp" id="ramp"></div><div class="rl" id="rl"></div>
-   <p class="mute" style="font-size:14px;margin-top:14px">Registros de ocorrência no GBIF (observações de ciência cidadã, museus e coleções) por município, contados pela API com agrupamento por limite municipal. Mostra onde a espécie é vista na natureza, não onde ela é apreendida. Há mais registros perto das cidades, onde há mais observadores.</p>
+   <p style="color:var(--mute);font-size:14px;margin-top:14px">Registros de ocorrência no GBIF (ciência cidadã, museus e coleções) por município, contados pela API com agrupamento por limite municipal. Mostra onde a espécie é vista na natureza, não onde é apreendida. Há mais registros perto das cidades, onde há mais observadores.</p>
   </div>
  </div>
-
  <div class="code"><button type="button" id="cp">Copiar</button>
-<pre id="codetxt">r = requests.get("https://api.gbif.org/v1/species/match",
-                 params={"name": nome, "kingdom": "Animalia"}).json()
+<pre id="codetxt">r = requests.get(<span class="s">"https://api.gbif.org/v1/species/match"</span>,
+                 params={<span class="s">"name"</span>: nome, <span class="s">"kingdom"</span>: <span class="s">"Animalia"</span>}).json()
 
-aceita = r["matchType"] in ("EXACT", "FUZZY") and r["confidence"] &gt;= 90
-chave  = r.get("acceptedUsageKey") or r["usageKey"]   # sinônimo → nome aceito
-popular = [v for v in get(f"species/{chave}/vernacularNames")["results"]
-           if v["language"] == "por"]</pre></div>
+aceita = r[<span class="s">"matchType"</span>] <span class="k">in</span> (<span class="s">"EXACT"</span>, <span class="s">"FUZZY"</span>) <span class="k">and</span> r[<span class="s">"confidence"</span>] &gt;= 90
+chave  = r.get(<span class="s">"acceptedUsageKey"</span>) <span class="k">or</span> r[<span class="s">"usageKey"</span>]   <span class="c"># sinônimo → nome aceito</span>
+popular = [v <span class="k">for</span> v <span class="k">in</span> get(f<span class="s">"species/{chave}/vernacularNames"</span>)[<span class="s">"results"</span>]
+           <span class="k">if</span> v[<span class="s">"language"</span>] == <span class="s">"por"</span>]</pre></div>
  <details><summary>Fontes e créditos das fotos</summary><div id="cred"></div></details>
 </div></section>
 
 <section class="band" id="demos"><div class="wrap">
- <h2>Demonstrações</h2>
- <p class="mute">Painéis feitos para este portfólio: um com dados reais do IBGE e dois com dados simulados, onde dá para colar o seu próprio CSV.</p>
+ <div class="rv"><div class="eyebrow">Demonstrações</div><h2>Painéis para explorar</h2>
+ <p class="lead">Um com dados reais do IBGE e dois com dados simulados, onde dá para colar o seu próprio CSV.</p></div>
  <div class="demos">
-  <a href="demos/#municipios"><h3>Municípios de São Paulo</h3><p class="mute">PIB, PIB per capita e população dos 645 municípios, com mapa interativo. IBGE.</p><span class="go">Abrir →</span></a>
-  <a href="demos/#vendas"><h3>Vendas e margem</h3><p class="mute">Faturamento, margem por cliente, curva ABC e clientes que consomem margem.</p><span class="go">Abrir →</span></a>
-  <a href="demos/#financeiro"><h3>Financeiro</h3><p class="mute">Fluxo de caixa, contas a receber e a pagar, previsto × realizado.</p><span class="go">Abrir →</span></a>
+  <a href="demos/#municipios"><h3>Municípios de São Paulo</h3><p>PIB, PIB per capita e população dos 645 municípios, com mapa interativo. IBGE.</p><span class="go">Abrir →</span></a>
+  <a href="demos/#vendas"><h3>Vendas e margem</h3><p>Faturamento, margem por cliente, curva ABC e clientes que consomem margem.</p><span class="go">Abrir →</span></a>
+  <a href="demos/#financeiro"><h3>Financeiro</h3><p>Fluxo de caixa, contas a receber e a pagar, previsto × realizado.</p><span class="go">Abrir →</span></a>
  </div>
 </div></section>
 
-<section class="band contact" id="contato"><div class="wrap">
- <div><h2>Vamos conversar</h2><p>Disponível para projetos de painéis, integração de dados e mapas.</p>
- <p>jonathan_rochac@hotmail.com · (11) 95812-0303</p></div>
- <div class="btns"><a class="btn p" href="mailto:jonathan_rochac@hotmail.com">E-mail</a><a class="btn" href="https://wa.me/5511958120303" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="https://www.linkedin.com/in/jonathan-rocha-caetano-4492689a/" target="_blank" rel="noopener">LinkedIn</a></div>
+<section class="band" id="contato"><div class="wrap">
+ <div class="cta rv">
+  <div><div class="eyebrow">Contato</div><h2>Vamos colocar seus dados <span class="grad">no mapa?</span></h2>
+  <p class="lead">Aberto a projetos de painéis, integração de dados e mapas, e a novas oportunidades.</p></div>
+  <div class="links">
+   <a href="mailto:jonathan_rochac@hotmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="#f2a65a" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>E-mail<small>jonathan_rochac@hotmail.com</small></span></a>
+   <a href="https://wa.me/5511958120303" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#f2a65a" stroke-width="1.8"><path d="M20 12a8 8 0 01-11.8 7L4 20l1.1-4A8 8 0 1120 12z"/></svg><span>WhatsApp<small>(11) 95812-0303</small></span></a>
+   <a href="https://www.linkedin.com/in/jonathan-rocha-caetano-4492689a/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#f2a65a"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9h4v12H3zM10 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.3c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg><span>LinkedIn<small>jonathan-rocha-caetano</small></span></a>
+   <a href="https://github.com/jonathanrochac" target="_blank" rel="noopener"><i class="devicon-github-original" style="font-size:22px"></i><span>GitHub<small>jonathanrochac</small></span></a>
+  </div>
+ </div>
 </div></section>
-<footer class="wrap">Dados de espécies: GBIF.org, API pública, consulta de <span id="dt"></span>. Malha municipal: IBGE.</footer>
+<footer>© Jonathan da Rocha Caetano · Dados de espécies: GBIF.org, API pública, consulta de <span id="dt"></span> · Malha municipal: IBGE</footer>
 
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('pt-BR');
-const GR={Aves:'Ave',Mammalia:'Mamífero',Testudines:'Réptil',Squamata:'Réptil',Reptilia:'Réptil'};
 
-function decide(e){
-  if(e.match==='NONE')return['rev','Para revisão','não encontrado'];
-  if(e.match==='HIGHERRANK')return['rev','Para revisão','só o gênero foi reconhecido'];
-  if((e.confianca||0)<90)return['rev','Para revisão',`confiança ${e.confianca} abaixo de 90`];
-  if(e.status==='SYNONYM')return['fix','Corrigido','sinônimo → nome aceito'];
-  if(e.encontrado!==e.entrada||e.aceito!==e.entrada)return['fix','Corrigido',e.match==='FUZZY'?'erro de digitação':'grafia atualizada'];
-  return['ok','Confirmado','nome atual'];
+// ---- linha do tempo
+const EXP=[
+ {now:1,w:'abr/2026 – atual',co:'Cast group',m:'CG',bg:'#3ee6c8',r:'Analista de Sistemas · BI e ArcGIS',cl:'Cliente: Secretaria de Meio Ambiente, Infraestrutura e Logística de SP (SEMIL)',
+  b:['Painéis e aplicativos ArcGIS internos e públicos, com versão para celular (fiscalização, saneamento, pesquisa, energia, fauna).','Automação do portal ArcGIS Enterprise pela API REST com Node.js: painéis gerados a partir de JSON, publicação com backup.','Cargas em SQL Server com jobs agendados e camadas referenciadas; inventário de 192 relatórios Power BI pela API de administração.'],
+  t:['ArcGIS Enterprise','Experience Builder','SQL Server','Node.js','Python']},
+ {w:'ago/2025 – abr/2026',co:'Softplan',m:'SP',bg:'#5aa9ff',r:'Analista de Negócios de TI',cl:'Cliente: SEMIL',
+  b:['Requisitos com as áreas de negócio e fluxos automatizados e formulários na plataforma BPM SOLAR.','Mapeamento de processos, regras de negócio, testes funcionais e homologação.'],t:['BPM','Requisitos','Testes']},
+ {w:'fev/2025 – jul/2025',co:'Procfit',m:'PF',bg:'#ffb15c',r:'Analista de Desenvolvimento · ERP (squad fiscal)',
+  b:['Telas do ERP com procedures, functions, triggers e jobs em SQL Server.','Otimização de rotinas lentas e automação de tarefas manuais.'],t:['SQL Server','T-SQL','ERP']},
+ {edu:1,w:'2022 – 2024',co:'UNINOVE',m:'UN',bg:'#c9a7ff',r:'Tecnólogo em Análise e Desenvolvimento de Sistemas',b:['Universidade Nove de Julho, São Paulo.'],t:[]},
+ {w:'jul/2023 – jun/2024',co:'TOTVS',m:'TO',bg:'#2fd2ff',r:'Analista de Integração de Dados',
+  b:['Integrações ETL com Pentaho Data Integration e Java no ecossistema TOTVS CRM.','Implantação em novos clientes, monitoramento e versionamento no Azure DevOps.'],t:['Pentaho','Java','Azure DevOps']},
+ {w:'ago/2020 – mai/2023',co:'Banco Modal (hoje XP Inc.)',m:'BM',bg:'#ff4f9a',r:'Analista de Sistemas',
+  b:['Cargas com Pentaho e SQL/PL-SQL avançado em Oracle e MySQL, em conformidade com a LGPD.','Painéis em Power BI e OBIEE; suporte às plataformas de renda variável e aos processos noturnos.'],t:['Oracle','PL/SQL','Pentaho','Power BI','OBIEE']},
+ {w:'2017 – 2020',co:'Algar Tech · Fit Telecom',m:'AT',bg:'#9fb9c2',r:'Suporte técnico e estágio em TI',
+  b:['Suporte a servidores Windows e Linux para Prodesp e Prodam, monitoramento com Zabbix e Grafana, automação em PowerShell.','Estágio em redes na Fit Telecom.'],t:['Linux','Zabbix','PowerShell']}
+];
+$('#tl').innerHTML=EXP.map(e=>`<div class="ev rv ${e.now?'now':''} ${e.edu?'edu':''}"><div class="card">
+ <span class="when">${e.w}</span>
+ <div class="co"><span class="mono">${e.m}</span><div><h3>${e.co}</h3><small>${e.r}</small></div></div>
+ ${e.cl?`<small style="color:var(--mute)">${e.cl}</small>`:''}
+ <ul>${e.b.map(x=>`<li>${x}</li>`).join('')}</ul>
+ ${e.t.length?`<div class="tags">${e.t.map(x=>`<span>${x}</span>`).join('')}</div>`:''}</div></div>`).join('');
+
+// ---- tecnologias  [nome, ícone devicon | [sigla, cor], dia a dia]
+const TECH=[
+ {g:'Dados e SQL',c:'#3ee6c8',i:[['SQL Server','devicon-microsoftsqlserver-plain',1],['Oracle · PL/SQL','devicon-oracle-original'],['MySQL','devicon-mysql-original'],['PostgreSQL','devicon-postgresql-plain'],['SQL espacial',['GEO','#3ee6c8'],1],['Modelagem dimensional',['DW','#7cf0dc']]]},
+ {g:'ArcGIS e mapas',c:'#ffb15c',i:[['ArcGIS Enterprise',['AGE','#ffb15c'],1],['ArcGIS Pro',['PRO','#ffc77d'],1],['Dashboards',['DB','#ff9d3d'],1],['Experience Builder',['ExB','#ffb15c'],1],['Instant Apps · Sites',['APP','#ffd29b']],['StoryMaps',['SM','#ffb15c']],['Arcade',['ARC','#ff9d3d'],1],['Query Layer',['QL','#ffc77d'],1]]},
+ {g:'ETL e BI',c:'#ff4f9a',i:[['Pentaho PDI',['PDI','#ff4f9a']],['Power BI',['BI','#f2c811'],1],['DAX · Power Query',['DAX','#f2c811']],['OBIEE',['OB','#ff7ab3']],['pandas','devicon-pandas-plain',1],['APIs REST',['API','#ff4f9a'],1]]},
+ {g:'Desenvolvimento',c:'#5aa9ff',i:[['Python','devicon-python-plain',1],['JavaScript','devicon-javascript-plain',1],['Node.js','devicon-nodejs-plain',1],['HTML5','devicon-html5-plain'],['CSS3','devicon-css3-plain'],['Java','devicon-java-plain'],['PowerShell','devicon-powershell-plain',1],['JSON','devicon-json-plain',1]]},
+ {g:'Ferramentas',c:'#c9a7ff',i:[['Git','devicon-git-plain',1],['GitHub','devicon-github-original'],['Azure DevOps','devicon-azuredevops-plain',1],['Playwright','devicon-playwright-plain',1],['Jira','devicon-jira-plain'],['Linux','devicon-linux-plain'],['VS Code','devicon-vscode-plain',1]]}
+];
+$('#techs').innerHTML=TECH.map(g=>`<div class="tg rv" style="--c:${g.c}"><h3>${g.g}</h3><div class="tiles">${g.i.map(([n,ic,d])=>
+ `<div class="tile" style="--c:${g.c}">${d?'<span class="day" title="uso no dia a dia"></span>':''}${typeof ic==='string'?`<i class="${ic}" aria-hidden="true"></i>`:`<span class="mg">${ic[0]}</span>`}<span>${n}</span></div>`).join('')}</div></div>`).join('');
+
+// ---- trabalhos
+const WK=[
+ {img:'conciliacao',t:'Programa Estadual de Conciliação Ambiental',u:'https://mapas.semil.sp.gov.br/portal/apps/dashboards/dd4cbaa92f054c5e9b2c82bc895bed7b',
+  d:'Atendimentos, comparecimentos, conciliações e valores de multas da fiscalização ambiental, por ano, regional e município.',
+  b:['Carga diária em SQL Server: view tratada vira tabela plana e tabela de métricas, com job agendado.','Mapa por município com cor pela taxa de conciliação e números conferidos com o sistema de origem.'],tg:['ArcGIS Dashboards','SQL Server','SQL Agent','Arcade']},
+ {img:'cadgp',t:'Painel de Pesquisas IPA',u:'https://mapas.semil.sp.gov.br/portal/apps/experiencebuilder/experience/?id=716dbd22f0b846f1a64fd6141f145728',
+  d:'Pesquisas científicas autorizadas em unidades de conservação e municípios paulistas: onde acontecem, quem realiza, áreas do conhecimento.',
+  b:['Migração de um relatório Power BI para ArcGIS, mantendo os mesmos números (conferência registro a registro).','Versões interna e pública, versão própria para celular e atualização duas vezes ao dia.'],tg:['Experience Builder','Query Layer','SQL Server','Responsivo']},
+ {img:'urae',t:'Integração à URAE 2 (saneamento)',u:'https://mapas.semil.sp.gov.br/portal/apps/instant/interactivelegend/index.html?appid=e5fdd2785a5c4837997cd2399d5723bf',
+  d:'Mapa dos municípios que assinaram o termo de integração à unidade regional de saneamento, com busca por município.',
+  b:['Base municipal do IBGE cruzada com a planilha do programa, normalizada e carregada no banco.','Aplicativo leve, pensado para ser embutido no site da Secretaria.'],tg:['Instant Apps','Web Map','Python','IBGE']},
+ {img:'vitrine',t:'Painéis SEMIL: a vitrine',u:'https://semil.sp.gov.br/paineis',
+  d:'Porta de entrada pública dos painéis da Secretaria, organizada por tema (fiscalização, pesquisa, saneamento, energia, mineração).',
+  b:['Catálogo gerado por código a partir de um inventário em SQL Server, publicado pela API REST do portal.','Inventário de 192 relatórios Power BI em 148 áreas de trabalho, levantado pela API de administração.'],tg:['ArcGIS Sites','Node.js','API REST','Power BI Admin API']}
+];
+$('#works').innerHTML=WK.map(w=>`<article class="work rv"><a class="shot" href="${w.u}" target="_blank" rel="noopener"><img src="img/${w.img}.jpg" alt="Tela: ${w.t}" loading="lazy" width="1440" height="900"><span class="live"><i></i>No ar</span></a>
+ <div class="bd"><h3>${w.t}</h3><p>${w.d}</p><ul>${w.b.map(x=>`<li>${x}</li>`).join('')}</ul><div class="tags">${w.tg.map(x=>`<span>${x}</span>`).join('')}</div>
+ <a class="go" href="${w.u}" target="_blank" rel="noopener">Abrir o painel →</a></div></article>`).join('');
+
+// ---- curvas de nível do herói
+function topo(){
+ const s=$('#topo'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const blob=(cx,cy,r,ph,k)=>{let d='';for(let a=0;a<=64;a++){const t=a/64*Math.PI*2,rr=r*(1+.13*Math.sin(3*t+ph)+.07*Math.sin(5*t+ph*1.7)+.04*Math.sin(9*t+k));d+=(a?'L':'M')+(cx+rr*Math.cos(t)*1.35).toFixed(1)+','+(cy+rr*Math.sin(t)).toFixed(1);}return d+'Z';};
+ let o='<g>';
+ for(let i=0;i<16;i++){const c=i%4===0?'#f2a65a':'#7f97a3';o+=`<path d="${blob(W*.78,H*.36,40+i*34,i*.35,i)}" stroke="${c}" stroke-opacity="${(i%4===0?.34:.16)-i*.006}"/>`;}
+ for(let i=0;i<9;i++)o+=`<path d="${blob(W*.06,H*.95,50+i*40,i*.5+2,i)}" stroke="#7f97a3" stroke-opacity="${.14-i*.01}"/>`;
+ s.innerHTML=o+'</g>';
 }
 
+// ---- fauna
+function decide(e){
+ if(e.match==='NONE')return['rev','Para revisão','não encontrado'];
+ if(e.match==='HIGHERRANK')return['rev','Para revisão','só o gênero foi reconhecido'];
+ if((e.confianca||0)<90)return['rev','Para revisão',`confiança ${e.confianca} abaixo de 90`];
+ if(e.status==='SYNONYM')return['fix','Corrigido','sinônimo → nome aceito'];
+ if(e.encontrado!==e.entrada||e.aceito!==e.entrada)return['fix','Corrigido',e.match==='FUZZY'?'erro de digitação':'grafia atualizada'];
+ return['ok','Confirmado','nome atual'];
+}
+const GR={Aves:'Ave',Mammalia:'Mamífero',Testudines:'Réptil',Squamata:'Réptil',Reptilia:'Réptil'};
 let D=null,SP=null,filtro='all';
 function cards(){
-  const L=D.especies.map(e=>({e,d:decide(e)})).filter(x=>filtro==='all'||x.d[0]===filtro);
-  $('#sp').innerHTML=L.map(({e,d})=>{
-    const grupo=GR[e.classe]||GR[e.ordem]||'';
-    const ph=e.img?`<img src="${esc(e.img.arq)}" alt="${esc(e.pt||e.aceito)}" loading="lazy">`:`<span>sem foto: aguarda<br>revisão humana</span>`;
-    const muda=e.aceito&&e.aceito!==e.entrada;
-    const sug=d[0]==='rev'&&e.match!=='HIGHERRANK'?`<span class="mute">sugestão do GBIF: <i>${esc(e.aceito)}</i></span>`:'';
-    return `<article class="card"><div class="ph">${ph}</div><div class="bd">
-      <span class="in">entrada: ${muda||d[0]==='rev'?`<s>${esc(e.entrada)}</s>`:esc(e.entrada)}</span>
-      ${d[0]==='rev'?`<span class="out">${esc(e.entrada)}</span>${sug}`:`<span class="out">${esc(e.aceito)}</span><span class="pt">${esc(e.pt||'sem nome popular no GBIF')}</span>`}
-      <span class="mute">${esc([grupo,e.ordem,e.familia].filter(Boolean).join(' · '))}</span>
-      <span class="mute">${e.match} · confiança ${e.confianca??'–'} · ${fmt(e.n_sp||0)} registros em SP</span>
-      <span class="st ${d[0]}">${d[0]==='ok'?'✓':d[0]==='fix'?'↻':'?'} ${d[1]}: ${esc(d[2])}</span></div></article>`;
-  }).join('');
+ const L=D.especies.map(e=>({e,d:decide(e)})).filter(x=>filtro==='all'||x.d[0]===filtro);
+ $('#sp').innerHTML=L.map(({e,d})=>{
+  const grupo=GR[e.classe]||GR[e.ordem]||'';
+  const ph=e.img?`<img src="${esc(e.img.arq)}" alt="${esc(e.pt||e.aceito)}" loading="lazy">`:`<span>sem foto: aguarda<br>revisão humana</span>`;
+  const muda=e.aceito&&e.aceito!==e.entrada;
+  const sug=d[0]==='rev'&&e.match!=='HIGHERRANK'?`<span style="color:var(--mute)">sugestão do GBIF: <i>${esc(e.aceito)}</i></span>`:'';
+  return `<article class="sc"><div class="ph">${ph}</div><div class="bd">
+   <span class="in">entrada: ${muda||d[0]==='rev'?`<s>${esc(e.entrada)}</s>`:esc(e.entrada)}</span>
+   ${d[0]==='rev'?`<span class="out">${esc(e.entrada)}</span>${sug}`:`<span class="out">${esc(e.aceito)}</span><span class="pt">${esc(e.pt||'sem nome popular no GBIF')}</span>`}
+   <span style="color:var(--mute)">${esc([grupo,e.ordem,e.familia].filter(Boolean).join(' · '))}</span>
+   <span style="color:var(--mute)">${esc(e.match)} · confiança ${e.confianca??'–'} · ${fmt(e.n_sp||0)} registros em SP</span>
+   <span class="st ${d[0]}">${d[0]==='ok'?'✓':d[0]==='fix'?'↻':'?'} ${d[1]}: ${esc(d[2])}</span></div></article>`;
+ }).join('');
 }
 function kpis(){
-  const ds=D.especies.map(decide),c=k=>ds.filter(d=>d[0]===k).length;
-  const dig=D.especies.filter((e,i)=>ds[i][0]==='fix'&&e.match==='FUZZY').length;
-  $('#kpis').innerHTML=[[D.especies.length,'nomes de exemplo testados'],[c('fix'),`corrigidos (${dig} por digitação)`],[c('ok'),'confirmados sem mudança'],[c('rev'),'enviados para revisão humana']]
-   .map(([n,t])=>`<div class="kpi"><b>${n}</b><span>${t}</span></div>`).join('');
+ const ds=D.especies.map(decide),c=k=>ds.filter(d=>d[0]===k).length;
+ const dig=D.especies.filter((e,i)=>ds[i][0]==='fix'&&e.match==='FUZZY').length;
+ $('#kpis').innerHTML=[[D.especies.length,'nomes de exemplo testados','var(--ink)'],[c('fix'),`corrigidos (${dig} por digitação)`,'var(--amber)'],[c('ok'),'confirmados sem mudança','var(--ink)'],[c('rev'),'enviados para revisão humana','var(--mute)']]
+  .map(([n,t,col])=>`<div class="kpi"><b style="color:${col}">${n}</b><span>${t}</span></div>`).join('');
 }
-
-// mapa
-const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-let paths=null,lastW=0,lastH=0;
+const COLS=['#3b2a1a','#6e4520','#a8642a','#e08a3c','#ffc77d'],LAND='#14323f';
+let paths=null,lw=0,lh=0;
 function project(W,H){
-  const k=Math.cos(22.5*Math.PI/180);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
-  for(const m of SP.mun)for(const p of m.g)for(const r of p)for(const [x,y] of r){const X=x*k;if(X<x0)x0=X;if(X>x1)x1=X;if(y<y0)y0=y;if(y>y1)y1=y;}
-  const pad=16,s=Math.min((W-2*pad)/(x1-x0),(H-2*pad)/(y1-y0)),ox=(W-(x1-x0)*s)/2,oy=(H-(y1-y0)*s)/2;
-  return SP.mun.map(m=>({c:m.c,n:m.n,d:m.g.map(p=>p.map(r=>'M'+r.map(([x,y])=>((x*k-x0)*s+ox).toFixed(1)+','+((y1-y)*s+oy).toFixed(1)).join('L')+'Z').join('')).join('')}));
+ const k=Math.cos(22.5*Math.PI/180);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+ for(const m of SP.mun)for(const p of m.g)for(const r of p)for(const [x,y] of r){const X=x*k;if(X<x0)x0=X;if(X>x1)x1=X;if(y<y0)y0=y;if(y>y1)y1=y;}
+ const pad=18,s=Math.min((W-2*pad)/(x1-x0),(H-2*pad)/(y1-y0)),ox=(W-(x1-x0)*s)/2,oy=(H-(y1-y0)*s)/2;
+ return SP.mun.map(m=>({c:m.c,d:m.g.map(p=>p.map(r=>'M'+r.map(([x,y])=>((x*k-x0)*s+ox).toFixed(1)+','+((y1-y)*s+oy).toFixed(1)).join('L')+'Z').join('')).join('')}));
 }
 function bins(vals){const v=vals.filter(x=>x>0).sort((a,b)=>a-b);if(!v.length)return[1,2,3,4];return[.2,.4,.6,.8].map(q=>v[Math.min(v.length-1,Math.floor(q*v.length))]);}
 function draw(){
-  const s=$('#map'),W=s.clientWidth,H=s.clientHeight;if(!W||!SP)return;
-  if(!paths||W!==lastW||H!==lastH){paths=project(W,H);lastW=W;lastH=H;}
-  const e=D.mapa[+$('#esp').value],b=bins(Object.values(e.mun));
-  const cols=['--c1','--c2','--c3','--c4','--c5'].map(css),land=css('--land'),line=css('--bg');
-  const col=v=>!v?land:cols[b.filter(t=>v>t).length];
-  s.innerHTML=paths.map(p=>`<path d="${p.d}" fill="${col(e.mun[p.c])}" stroke="${line}" stroke-width=".5" data-c="${p.c}"/>`).join('');
-  const n=Object.keys(e.mun).length;
-  $('#tot').textContent=fmt(e.total)+' registros';
-  $('#tot2').textContent=`${e.pt||''} (${e.nome}) · em ${n} dos 645 municípios`;
-  $('#ramp').innerHTML=cols.map(c=>`<i style="background:${c}"></i>`).join('');
-  $('#rl').innerHTML=`<span>1</span><span>${fmt(b[1])}</span><span>${fmt(b[3])}+</span>`;
+ const s=$('#map'),W=s.clientWidth,H=s.clientHeight;if(!W||!SP)return;
+ if(!paths||W!==lw||H!==lh){paths=project(W,H);lw=W;lh=H;}
+ const e=D.mapa[+$('#esp').value],b=bins(Object.values(e.mun));
+ const col=v=>!v?LAND:COLS[b.filter(t=>v>t).length];
+ s.innerHTML=paths.map(p=>`<path d="${p.d}" fill="${col(e.mun[p.c])}" stroke="#06131b" stroke-width=".5" data-c="${p.c}"/>`).join('');
+ $('#tot').textContent=fmt(e.total)+' registros';
+ $('#tot2').textContent=`${e.pt||''} (${e.nome}) · em ${Object.keys(e.mun).length} dos 645 municípios`;
+ $('#ramp').innerHTML=COLS.map(c=>`<i style="background:${c}"></i>`).join('');
+ $('#rl').innerHTML=`<span>1</span><span>${fmt(b[1])}</span><span>${fmt(b[3])}+</span>`;
 }
 const tip=$('#tip');
 $('#map').addEventListener('mousemove',ev=>{
-  const p=ev.target.closest('path');if(!p){tip.style.display='none';return;}
-  const m=SP.mun.find(x=>x.c===p.dataset.c),e=D.mapa[+$('#esp').value],r=$('#fig').getBoundingClientRect();
-  tip.textContent=`${m.n}: ${fmt(e.mun[m.c]||0)} registros`;tip.style.display='block';
-  let x=ev.clientX-r.left+12,y=ev.clientY-r.top+12;if(x+tip.offsetWidth>r.width)x-=tip.offsetWidth+24;tip.style.left=x+'px';tip.style.top=y+'px';
+ const p=ev.target.closest('path');if(!p){tip.style.display='none';return;}
+ const m=SP.mun.find(x=>x.c===p.dataset.c),e=D.mapa[+$('#esp').value],r=$('#fig').getBoundingClientRect();
+ tip.textContent=`${m.n}: ${fmt(e.mun[m.c]||0)} registros`;tip.style.display='block';
+ let x=ev.clientX-r.left+12,y=ev.clientY-r.top+12;if(x+tip.offsetWidth>r.width)x-=tip.offsetWidth+24;tip.style.left=x+'px';tip.style.top=y+'px';
 });
 $('#map').addEventListener('mouseleave',()=>tip.style.display='none');
-
-function iso(){ // curvas de nível decorativas no topo
-  const s=$('#iso'),W=s.clientWidth,H=s.clientHeight,c=css('--brown');let o='';
-  for(let i=0;i<9;i++){const r=60+i*46;o+=`<ellipse cx="${W*.86}" cy="${H*.18}" rx="${r*1.5}" ry="${r}" fill="none" stroke="${c}" stroke-width="1"/>`;}
-  s.innerHTML=o;
-}
-const ro=new ResizeObserver(()=>{draw();iso();});
-document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{
-  filtro=b.dataset.f;document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));cards();}));
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{filtro=b.dataset.f;document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));cards();}));
 $('#esp').addEventListener('change',draw);
 $('#cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#codetxt').textContent);$('#cp').textContent='Copiado';}catch{$('#cp').textContent='Selecione e copie';}setTimeout(()=>$('#cp').textContent='Copiar',1800);});
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{draw();iso();});
 
+// ---- efeitos: topo fixo, links ativos, aparecer ao rolar, contagem
+const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+addEventListener('scroll',()=>$('#top').classList.toggle('on',scrollY>30),{passive:true});
+const navObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){document.querySelectorAll('.top nav a').forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+en.target.id));}}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>navObs.observe(s));
+const rvObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in-view');rvObs.unobserve(en.target);}}),{threshold:0,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>rvObs.observe(el));
+// garantia: o que já passou da tela aparece mesmo se o observador não disparou (rolagem muito rápida)
+const rvCheck=()=>document.querySelectorAll('.rv:not(.in-view)').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in-view');});
+addEventListener('scroll',()=>requestAnimationFrame(rvCheck),{passive:true});setTimeout(rvCheck,600);
+const statObs=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;statObs.disconnect();
+ document.querySelectorAll('#stats b').forEach(b=>{const n=+b.dataset.n,suf=b.dataset.s||'';if(reduz){b.textContent=n+suf;return;}const t0=performance.now();
+  const step=t=>{const p=Math.min(1,(t-t0)/1400),v=Math.round(n*(1-Math.pow(1-p,3)));b.textContent=v+(p===1?suf:'');if(p<1)requestAnimationFrame(step);};requestAnimationFrame(step);});}));
+statObs.observe($('#stats'));
+
+const ro=new ResizeObserver(()=>{topo();draw();});
+ro.observe($('#topo'));
 Promise.all([fetch('data/gbif.json').then(r=>r.json()),fetch('data/sp.json').then(r=>r.json())]).then(([g,sp])=>{
-  D=g;SP=sp;
-  $('#dt').textContent=g.gerado.split('-').reverse().join('/');
-  $('#esp').innerHTML=g.mapa.map((m,i)=>`<option value="${i}">${esc(m.pt||m.nome)} (${esc(m.nome)})</option>`).join('');
-  kpis();cards();
-  $('#cred').innerHTML='<p>'+esc(g.fonte)+'. Mapa: '+esc(sp.fonte.split(';').pop())+'.</p><p>'+g.especies.filter(e=>e.img).map(e=>`<a href="${esc(e.img.ocorrencia)}" target="_blank" rel="noopener">${esc(e.pt||e.aceito)}</a>: ${esc(e.img.autor)} (${esc(e.img.licenca)}, via iNaturalist/GBIF)`).join(' · ')+'</p>';
-  ro.observe($('#map'));ro.observe($('#iso'));
-}).catch(()=>{$('#sp').innerHTML='<p>Não foi possível carregar os dados. Abra a página por um servidor (GitHub Pages ou python -m http.server).</p>';});
+ D=g;SP=sp;
+ $('#dt').textContent=g.gerado.split('-').reverse().join('/');
+ $('#esp').innerHTML=g.mapa.map((m,i)=>`<option value="${i}">${esc(m.pt||m.nome)} (${esc(m.nome)})</option>`).join('');
+ kpis();cards();ro.observe($('#map'));
+ $('#cred').innerHTML='<p>'+esc(g.fonte)+'. Mapa: '+esc(sp.fonte.split(';').pop())+'.</p><p>'+g.especies.filter(e=>e.img).map(e=>`<a href="${esc(e.img.ocorrencia)}" target="_blank" rel="noopener">${esc(e.pt||e.aceito)}</a>: ${esc(e.img.autor)} (${esc(e.img.licenca)}, via iNaturalist/GBIF)`).join(' · ')+'</p>';
+}).catch(()=>{$('#sp').innerHTML='<p>Não foi possível carregar os dados agora.</p>';});
 }
 </script>
 </body>
